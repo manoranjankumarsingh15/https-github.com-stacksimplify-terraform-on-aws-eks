@@ -1,4 +1,9 @@
-const BASE_URL = (import.meta.env.VITE_API_URL as string) ?? 'http://localhost:3001';
+const BASE_URL =
+  import.meta.env.VITE_API_URL !== undefined
+    ? (import.meta.env.VITE_API_URL as string)
+    : import.meta.env.DEV
+    ? 'http://localhost:3001'
+    : '';
 
 function getToken(): string | null {
   return localStorage.getItem('auth_token');
